@@ -1,0 +1,78 @@
+name: Render Grandpa Mind Reading 3D (16 Shards)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg & playwright chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install -q playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Render shard ${{ matrix.shard }}
+        run: |
+          TOTAL=80
+          SHARDS=16
+          S=$(( (${{ matrix.shard }} * TOTAL) / SHARDS ))
+          E=$(( ((${{ matrix.shard }} + 1) * TOTAL) / SHARDS ))
+          echo "Shard ${{ matrix.shard }}: shots $S..$((E-1))"
+          python -u render_shard_3d.py "$S" "$E" out_shots
+          ls -lh out_shots/
+
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.shard }}
+          path: out_shots/shot_*.mp4
+          retention-days: 3
+
+  join-final:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download all 16 shot shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shots-*
+          path: all_shots
+          merge-multiple: true
+
+      - name: Concat into full 7m15s 1080p MP4
+        run: |
+          ls -1 all_shots/shot_*.mp4 | sort | awk '{print "file \x27"$0"\x27"}' > concat.txt
+          wc -l concat.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i concat.txt -c copy -movflags +faststart grandpa_3d_picture.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,nb_frames,duration -of default=nw=1 grandpa_3d_picture.mp4
+          ls -lh grandpa_3d_picture.mp4
+
+      - name: Upload combined picture MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: grandpa-3d-picture-mp4
+          path: grandpa_3d_picture.mp4
+          retention-days: 5

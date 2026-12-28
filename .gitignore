@@ -1,0 +1,13 @@
+out/
+project/shots/
+project/shots_preview/
+project/voice.wav
+project/voice_src.mp3
+project/final.mp4
+project/preview.mp4
+studio/sfx/
+studio/examples/
+__pycache__/
+*.mp4
+*.wav
+*.mp3
