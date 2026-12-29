@@ -1,5 +1,5 @@
 // acts_1_4.js — Acts 1 to 4 (0.0s -> 232.0s)
-import { sunOverlay, microRing, ekmanCard } from './assets_story.js';
+import { sunOverlay, microRing, ekmanCard, slamLines } from './assets_story.js';
 
 const LIVING = { name: 'room.living', time: 'sunset', curtain: 'orange' };
 const KITCHEN = { name: 'room.kitchen', time: 'day', curtain: 'teal' };
@@ -49,7 +49,17 @@ export default [
 
   { t: 14.5, vo: 'हर शाम वे तुम्हें chair पर बिठाते', set: LIVING,
     cam: { spline: [[3.2, 1.85, 3.1], [0.8, 1.45, 4.3], [-2.2, 1.25, 3.6]], lookSpline: [[0, 0.9, -0.3], [0, 0.95, -0.3], [0, 0.95, -0.3]], fov: 40 },
-    ...livingBase('hero_5', 'idle', 'curious', 'calm', 'idle'), draw: sunWarm },
+    actors: [
+      { id: 'grandpa', at: [-0.90, -0.48], face: 'calm', pose: 'idle', yaw: 32, sit: 'side' },
+      { id: 'hero_5', at: [0.88, 0.14], face: 'curious', pose: 'idle', yaw: -32, sit: 'side' },
+    ],
+    props: [
+      { name: 'chair', at: [-0.96, -0.60], c: 'brown' },
+      { name: 'chair', at: [0.92, 0.08], c: 'brown' },
+      { name: 'table', at: [0.02, -0.02], scale: 0.72 },
+      { name: 'teacup', at: [-0.22, 0.02], y: 0.56, scale: 0.50 },
+      { name: 'choco', at: [0.22, 0.02], y: 0.56, scale: 0.46 },
+    ], draw: sunWarm },
 
   { t: 19.0, vo: 'दोनों मुट्ठियाँ आगे करते', set: LIVING, blur: 14,
     cam: { on: [0, 0.65, 0], h: 1.85, push: 0.14, yaw: -10 },
@@ -157,9 +167,9 @@ export default [
     ], draw: sunDay },
 
   { t: 106.4, vo: 'जल्दी से locker बंद किया', set: CORRIDOR,
-    cam: { on: 'alok', size: 'medium', yaw: -28, to: { yaw: 20, h: 1.35 }, ease: 'io' },
-    actors: [{ id: 'alok', at: [1.6, -1.2], face: 'worried', pose: 'push', yaw: 35, do: [[0, 'sneak', 'scared'], [1.5, 'idle', 'calm', -20]] }],
-    sfx: ['door-close'], draw: sunDay },
+    cam: { on: 'alok', size: 'medium', yaw: -22, to: { yaw: 18, h: 1.38 }, ease: 'io', shake: 0.45, shakeFor: 0.35 },
+    actors: [{ id: 'alok', at: [2.75, -1.2], face: 'scared', pose: 'push', yaw: 68, do: [[0, 'push', 'scared'], [1.5, 'idle', 'worried', -35]] }],
+    sfx: ['door-close'], draw: slamLines },
 
   { t: 111.2, vo: 'पूरे school में बात फैलने लगी', set: CORRIDOR,
     cam: { on: 'hero', size: 'close', yaw: 26, to: { yaw: -16, h: 0.92 }, ease: 'io' },
@@ -192,9 +202,9 @@ export default [
     draw: microRing(0.5, 0.43, '0.15 s') },
 
   { t: 136.0, vo: 'आलोक के होंठ हल्के से दबे', set: CLASSROOM, blur: 12,
-    cam: { on: 'hero', size: 'close', yaw: 26, to: { yaw: -18, h: 0.88 }, ease: 'io' },
-    actors: [{ id: 'hero', at: [1.75, 0.4], face: 'smirk', pose: 'think', yaw: -24 }],
-    draw: sunDay },
+    cam: { on: 'alok', size: 'ecu', yaw: 16, fov: 25, to: { yaw: -12, h: 0.46 }, ease: 'io' },
+    actors: [{ id: 'alok', at: [0.55, -0.2], face: 'worried', pose: 'idle', yaw: -12 }],
+    draw: microRing(0.51, 0.72, 'LIPS') },
 
   { t: 141.0, vo: 'दादाजी की आवाज़ गूँज उठी', set: LIVING, time: 'sunset', blur: 14,
     cam: { on: 'grandpa', size: 'close', yaw: -22, to: { yaw: 18, h: 0.90 }, ease: 'io' },
@@ -224,8 +234,8 @@ export default [
 
   // ================= ACT 4: Night Research — Real Psychology (162.0 -> 232.0s) =================
   { t: 162.0, vo: 'घर लौटते ही तुमने internet पर search किया', set: BEDROOM,
-    cam: { spline: [[-2.6, 1.5, 3.5], [0, 1.45, 4.0], [2.5, 1.35, 3.4]], lookSpline: [[0, 1.0, -0.4], [0, 1.0, -0.4], [0, 1.0, -0.4]], fov: 38 },
-    actors: [{ id: 'hero', at: [-0.2, -0.35], face: 'curious', pose: 'hold', yaw: 18 }],
+    cam: { spline: [[-2.6, 1.5, 3.5], [0, 1.45, 4.0], [2.5, 1.35, 3.4]], lookSpline: [[0.4, 1.0, -0.4], [0.4, 1.0, -0.4], [0.4, 1.0, -0.4]], fov: 38 },
+    actors: [{ id: 'hero', at: [0.22, -0.5], face: 'curious', pose: 'hold', yaw: 38 }],
     props: [{ name: 'desk', at: [0.85, -0.5] }, { name: 'laptop', at: [0.85, -0.5], y: 0.75, scale: 0.9 }],
     sfx: ['typing'], draw: sunNight },
 

@@ -1,5 +1,5 @@
 // acts_5_8.js — Acts 5 to 8 (232.0s -> 435.069s)
-import { sunOverlay, microRing } from './assets_story.js';
+import { sunOverlay, microRing, pocketGlance, blushTint, gpWritingCard } from './assets_story.js';
 
 const CLASSROOM = { name: 'room.classroom', board: 'FINAL  EXAM' };
 const STREET_EVE = { name: 'street', time: 'sunset' };
@@ -104,9 +104,15 @@ export default [
     ],
     sfx: ['clock'], draw: sunEve },
 
-  { t: 310.6, vo: 'तुम बस हर एक के normal baseline को notice करते रहे', set: OFFICE, blur: 8,
-    cam: { on: 'hero', size: 'close', yaw: -24, to: { yaw: 22, h: 0.88 }, ease: 'io' },
-    actors: [{ id: 'hero', at: [0, 0.9], face: 'think', pose: 'think', yaw: -10 }],
+  { t: 310.6, vo: 'तुम बस हर एक के normal baseline को notice करते रहे', set: OFFICE,
+    cam: { spline: [[-2.8, 1.5, 4.2], [0, 1.45, 4.6], [2.8, 1.5, 4.2]], lookSpline: [[0, 1.0, -0.2], [0, 1.0, -0.2], [0, 1.0, -0.2]], fov: 42 },
+    actors: [
+      { id: 'hero', at: [0, 1.15], face: 'think', pose: 'think', yaw: 0 },
+      { id: 's1', at: [-1.95, -0.4], face: 'worried', pose: 'idle', yaw: 24 },
+      { id: 's2', at: [-0.75, -0.4], face: 'angry', pose: 'idle', yaw: 12 },
+      { id: 's3', at: [0.75, -0.4], face: 'calm', pose: 'cross', yaw: -12 },
+      { id: 's4', at: [1.95, -0.4], face: 'worried', pose: 'idle', yaw: -24 },
+    ],
     draw: sunEve },
 
   { t: 316.0, vo: 'क्या किसी ने शाम 6 बजे trophy hall का door देखा', set: OFFICE,
@@ -120,15 +126,15 @@ export default [
     ],
     draw: sunEve },
 
-  { t: 321.5, vo: 'नज़र अचानक अपनी ही pocket की तरफ़ गई', set: OFFICE, blur: 12,
-    cam: { on: 's3', size: 'ecu', yaw: -16, fov: 26, push: 0.18 },
-    actors: [{ id: 's3', at: [0.95, 0.3], face: 'scared', pose: 'cheeks', yaw: -10, do: [[0, 'cross', 'calm'], [0.9, 'idle', 'scared'], [1.6, 'cheeks', 'shock']] }],
-    draw: microRing(0.5, 0.44, '0.15 s') },
+  { t: 321.5, vo: 'नज़र अचानक अपनी ही pocket की तरफ़ गई', set: OFFICE, blur: 8,
+    cam: { on: 's3', size: 'medium', yaw: -14, fov: 30, push: 0.14 },
+    actors: [{ id: 's3', at: [0.95, 0.3], face: 'scared', pose: 'idle', yaw: -8 }],
+    draw: pocketGlance },
 
   { t: 327.0, vo: 'गले के पास हाथ एक पल के लिए ठहरा', set: OFFICE, blur: 10,
-    cam: { on: 's3', size: 'medium', yaw: 24, to: { yaw: -18, h: 1.3 }, ease: 'io' },
-    actors: [{ id: 's3', at: [0.95, 0.3], face: 'scared', pose: 'cheeks', yaw: -16 }],
-    draw: sunEve },
+    cam: { on: 's3', size: 'close', yaw: 20, to: { yaw: -16, h: 1.05 }, ease: 'io' },
+    actors: [{ id: 's3', at: [0.95, 0.3], face: 'scared', pose: 'think', yaw: -12 }],
+    draw: microRing(0.5, 0.62, 'THROAT') },
 
   { t: 332.5, vo: 'वह पहले से तैयार होकर आया था', set: OFFICE, blur: 6,
     cam: { on: 'hero', size: 'close', yaw: 20, pitch: -4, to: { yaw: -18, h: 0.86 }, ease: 'io' },
@@ -143,7 +149,7 @@ export default [
   { t: 344.0, vo: 'पूरा office freeze हो गया, चेहरा लाल पड़ गया', set: OFFICE, blur: 10,
     cam: { on: 's3', size: 'close', yaw: -20, to: { yaw: 18, h: 0.88 }, ease: 'io', shake: 0.4, shakeFor: 0.3 },
     actors: [{ id: 's3', at: [0.95, 0.3], face: 'cry', pose: 'facepalm', yaw: -10 }],
-    draw: sunEve },
+    draw: blushTint },
 
   // ================= ACT 7: Grandpa's Secret Envelope (350.0 -> 385.0s) =================
   { t: 350.0, vo: 'Principal ने एक पुराना envelope तुम्हारी तरफ़ बढ़ाया', set: OFFICE, blur: 8,
@@ -155,9 +161,9 @@ export default [
     draw: sunWarm },
 
   { t: 356.0, vo: 'उस पर दादाजी के हाथ की writing थी', set: OFFICE, blur: 8,
-    cam: { on: 'hero', size: 'close', yaw: 20, to: { yaw: -18, h: 0.88 }, ease: 'io' },
-    actors: [{ id: 'hero', at: [0, 0.6], face: 'shock', pose: 'hold', hold: 'letter', yaw: 10 }],
-    draw: sunWarm },
+    cam: { on: [-0.25, 0.9, 0.6], h: 1.5, yaw: 10, to: { yaw: -10 }, ease: 'io' },
+    actors: [{ id: 'hero', at: [-0.65, 0.6], face: 'shock', pose: 'hold', hold: 'letter', yaw: 20 }],
+    draw: gpWritingCard },
 
   { t: 362.0, vo: 'मैंने तुम्हें कभी smart महसूस करने को train नहीं किया', set: LIVING,
     cam: { spline: [[-2.8, 1.45, 3.6], [0, 1.5, 4.2], [2.6, 1.4, 3.6]], lookSpline: [[0, 1.0, -0.4], [0, 1.0, -0.4], [0, 1.0, -0.4]], fov: 38 },

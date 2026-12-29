@@ -123,6 +123,67 @@ export const microRing = (cx = 0.5, cy = 0.42, label = '0.15 s') => (c, { u, W, 
   c.restore();
 };
 
+// Action impact lines for locker slam ("जल्दी से locker बंद किया")
+export const slamLines = (c, { u, W, H }) => {
+  const a = Math.max(0, 1 - Math.abs(u - 0.8) / 0.7);
+  c.save();
+  c.strokeStyle = `rgba(255,245,200,${0.75 * a})`;
+  c.lineWidth = 7;
+  for (let i = 0; i < 6; i++) {
+    const ang = -0.6 + i * 0.24;
+    const x0 = W * 0.72 + Math.cos(ang) * 70, y0 = H * 0.45 + Math.sin(ang) * 70;
+    const x1 = W * 0.72 + Math.cos(ang) * 165, y1 = H * 0.45 + Math.sin(ang) * 165;
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+  }
+  c.restore();
+};
+
+// Subtle gaze arrow toward jacket pocket ("नज़र अचानक अपनी ही pocket की तरफ़ गई")
+export const pocketGlance = (c, { u, W, H }) => {
+  const k = Math.min(1, u / 0.6);
+  c.save();
+  c.strokeStyle = '#ffe066'; c.lineWidth = 6; c.setLineDash([12, 10]);
+  c.beginPath(); c.moveTo(W * 0.50, H * 0.44); c.lineTo(W * 0.50, H * (0.44 + 0.34 * k)); c.stroke();
+  c.setLineDash([]);
+  c.strokeStyle = '#ff6b6b'; c.lineWidth = 7;
+  c.beginPath(); c.arc(W * 0.50, H * 0.80, 58, 0, Math.PI * 2 * k); c.stroke();
+  c.fillStyle = 'rgba(20,10,40,0.92)'; c.strokeStyle = '#ffe066'; c.lineWidth = 4;
+  c.beginPath(); c.roundRect(W * 0.58, H * 0.73, 250, 56, 12); c.fill(); c.stroke();
+  c.fillStyle = '#ffe066'; c.font = 'bold 24px sans-serif'; c.textAlign = 'center';
+  c.fillText('POCKET GLANCE', W * 0.58 + 125, H * 0.73 + 36);
+  c.restore();
+};
+
+// Crimson flush glow on face ("चेहरा लाल पड़ गया")
+export const blushTint = (c, { u, W, H }) => {
+  const k = Math.min(0.46, u * 0.28);
+  c.save();
+  const g = c.createRadialGradient(W * 0.5, H * 0.44, 40, W * 0.5, H * 0.44, 290);
+  g.addColorStop(0, `rgba(255,48,68,${k})`);
+  g.addColorStop(1, 'rgba(255,48,68,0)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, W, H);
+  c.restore();
+};
+
+// Grandpa's handwritten envelope note ("उस पर दादाजी के हाथ की writing थी")
+export const gpWritingCard = (c, { W, H, t }) => {
+  c.save();
+  const bx = W * 0.78, by = H * 0.46 + Math.sin(t * 2) * 3;
+  c.fillStyle = '#f8ecd4'; c.strokeStyle = '#5c3c24'; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(bx - 220, by - 140, 440, 280, 18); c.fill(); c.stroke();
+  c.fillStyle = '#b52835'; c.beginPath(); c.arc(bx - 168, by - 92, 18, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#2d1c12'; c.font = 'italic bold 26px serif'; c.textAlign = 'center';
+  c.fillText('मेरे प्यारे बेटे,', bx, by - 66);
+  c.font = '23px sans-serif';
+  c.fillText('मैंने तुम्हें smart बनने को नहीं,', bx, by - 16);
+  c.fillText('असली feeling समझने को', bx, by + 22);
+  c.fillText('train किया था।', bx, by + 60);
+  c.fillStyle = '#7c2430'; c.font = 'bold 24px serif';
+  c.fillText('— तुम्हारे दादाजी', bx + 48, by + 108);
+  c.restore();
+};
+
 // 3 distinct diegetic psychology research cards (Paul Ekman real science!)
 export const ekmanCard = (variant = 0) => (c, { W, H, t }) => {
   c.save();
