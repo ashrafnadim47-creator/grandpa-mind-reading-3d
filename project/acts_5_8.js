@@ -170,9 +170,19 @@ export default [
     actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'calm', pose: 'hold', hold: 'cup', yaw: 28, sit: 'side' }],
     props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }], draw: sunWarm },
 
+  { t: 365.6, vo: 'मैं चाहता था तुम सिर्फ़ सुनना सीखो', set: LIVING, blur: 8,
+    cam: { on: 'grandpa', size: 'close', yaw: -22, to: { yaw: 18, h: 0.90 }, ease: 'io' },
+    actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'smile', pose: 'hold', hold: 'cup', yaw: 24, talk: true }],
+    props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }], draw: sunWarm },
+
   { t: 369.0, vo: 'ताकि असली feeling समझ सको', set: OFFICE, blur: 8,
     cam: { on: 'hero', size: 'medium', yaw: -22, to: { yaw: 18, h: 1.3 }, ease: 'io' },
     actors: [{ id: 'hero', at: [0, 0.6], face: 'sad', pose: 'hold', hold: 'letter', yaw: 12 }],
+    draw: sunWarm },
+
+  { t: 373.0, vo: 'चाहे कोई कितना भी छुपाए', set: OFFICE, blur: 10,
+    cam: { on: 'hero', size: 'ecu', yaw: 16, to: { yaw: -12, h: 0.56 }, ease: 'io' },
+    actors: [{ id: 'hero', at: [0, 0.6], face: 'think', pose: 'hold', hold: 'letter', yaw: 10 }],
     draw: sunWarm },
 
   { t: 377.0, vo: 'डर हो, झूठ हो, या दोस्त की छुपी उदासी', set: STREET_EVE, blur: 10,
@@ -180,7 +190,14 @@ export default [
     actors: [{ id: 'best_friend', at: [0, 0], face: 'calm', pose: 'smile', yaw: 0 }],
     draw: sunEve },
 
-  // ================= ACT 8: Bookend Tea Finale (385.0 -> 435.069s) =================
+  { t: 381.0, vo: 'हर चेहरे की अपनी कहानी होती है', set: STREET_EVE, blur: 6,
+    cam: { spline: [[-2.4, 1.45, 3.8], [0, 1.5, 4.2], [2.4, 1.45, 3.8]], lookSpline: [[0, 1.0, 0], [0, 1.0, 0], [0, 1.0, 0]], fov: 39 },
+    actors: [
+      { id: 'best_friend', at: [-0.65, 0.0], face: 'happy', pose: 'wave', yaw: 24 },
+      { id: 'hero', at: [0.75, 0.1], face: 'smile', pose: 'idle', yaw: -24 },
+    ], draw: sunEve },
+
+  // ================= ACT 8: Bookend Tea Finale (385.0 -> 435.069s) — Fast 3.5-4.5s Cuts! =================
   { t: 385.0, vo: 'उस शाम घर पहुँचे, दादाजी चाय पी रहे थे', set: LIVING,
     cam: { spline: [[3.1, 1.45, 3.6], [0, 1.55, 4.4], [-3.0, 1.42, 3.5]], lookSpline: [[0, 1.0, -0.4], [0, 1.0, -0.4], [0, 1.0, -0.4]], fov: 38 },
     actors: [
@@ -194,6 +211,13 @@ export default [
     ],
     draw: sunWarm },
 
+  { t: 388.8, vo: 'गर्म भाप उठती हुई चाय', set: LIVING, blur: 12,
+    cam: { on: [-0.22, 0.72, 0.02], h: 1.3, push: 0.16, yaw: -12, to: { yaw: 12 }, ease: 'io' },
+    props: [
+      { name: 'table', at: [0.02, -0.02], scale: 0.78 },
+      { name: 'teacup', at: [-0.22, 0.02], y: 0.62, scale: 0.90 },
+    ], draw: sunWarm },
+
   { t: 392.0, vo: 'तुमने दोनों मुट्ठियाँ रखीं — आज chocolate किस हाथ में है?', set: LIVING, blur: 14,
     cam: { on: [0, 0.6, 0], h: 1.9, push: 0.12 },
     props: [
@@ -201,15 +225,30 @@ export default [
       { name: 'handBig', kind: 'fist', at: [0.36, 0.2], r: 0.22, c: 'navy', dir: -1, anim: 'float' },
     ], draw: sunWarm },
 
+  { t: 395.8, vo: 'वही पुराना खेल, अब तुम बड़े थे', set: LIVING, blur: 6,
+    cam: { on: 'hero', size: 'medium', yaw: -22, to: { yaw: 18, h: 1.32 }, ease: 'io' },
+    actors: [{ id: 'hero', at: [0.88, 0.14], face: 'smirk', pose: 'hold', yaw: -24 }],
+    draw: sunWarm },
+
   { t: 399.0, vo: 'दादाजी हँसे और बोले — इस बार हाथ देखने की ज़रूरत नहीं', set: LIVING, blur: 8,
     cam: { on: 'grandpa', size: 'close', yaw: -22, to: { yaw: 18, h: 0.90 }, ease: 'io' },
     actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'laugh', pose: 'hold', yaw: 26, talk: true }],
+    props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }], draw: sunWarm },
+
+  { t: 402.8, vo: 'प्यार भरी चमक उनकी आँखों में', set: LIVING, blur: 10,
+    cam: { on: 'grandpa', size: 'ecu', yaw: 14, fov: 26, push: 0.12 },
+    actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'happy', pose: 'hold', yaw: 18 }],
     props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }], draw: sunWarm },
 
   { t: 406.0, vo: 'आँखें बता रही हैं, मेरे लिए सिर्फ़ सम्मान है', set: LIVING, blur: 6,
     cam: { on: 'hero', size: 'close', yaw: 24, to: { yaw: -18, h: 0.90 }, ease: 'io' },
     actors: [{ id: 'hero', at: [0.88, 0.14], face: 'smile', pose: 'idle', yaw: -20 }],
     draw: sunWarm },
+
+  { t: 409.5, vo: 'मुस्कान के साथ दादाजी का सम्मान', set: LIVING, blur: 6,
+    cam: { on: 'grandpa', size: 'medium', yaw: -26, to: { yaw: 20, h: 1.35 }, ease: 'io' },
+    actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'proud', pose: 'hold', hold: 'cup', yaw: 28, sit: 'side' }],
+    props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }], draw: sunWarm },
 
   { t: 413.0, vo: 'असली mind reading तब होती है जब एक शब्द भी न बोला हो', set: LIVING,
     cam: { spline: [[-2.9, 1.5, 3.8], [0, 1.65, 4.6], [2.9, 1.5, 3.8]], lookSpline: [[0, 1.0, -0.4], [0, 1.0, -0.4], [0, 1.0, -0.4]], fov: 40 },
@@ -224,11 +263,29 @@ export default [
     ],
     draw: sunWarm },
 
+  { t: 417.5, vo: 'और फिर भी कोई तुम्हारा सच समझ जाए', set: LIVING, blur: 6,
+    cam: { on: 'hero', size: 'close', yaw: -20, to: { yaw: 16, h: 0.88 }, ease: 'io' },
+    actors: [{ id: 'hero', at: [0.88, 0.14], face: 'happy', pose: 'smile', yaw: -22 }],
+    draw: sunWarm },
+
   { t: 422.0, vo: 'तुम सबसे पहले किस इंसान का सच जानना चाहते?', set: LIVING, blur: 2,
     cam: { on: [0.0, 1.0, 0.0], h: 2.8, yaw: 34, pitch: 8, push: -0.22, to: { yaw: -22, h: 3.4 }, ease: 'io', fov: 42 },
     actors: [
       { id: 'grandpa', at: [-0.90, -0.48], face: 'smile', pose: 'hold', hold: 'cup', yaw: 24, sit: 'side' },
       { id: 'hero', at: [0.88, 0.14], face: 'happy', pose: 'wave', yaw: -22 },
+    ],
+    props: [
+      { name: 'chair', at: [-0.96, -0.60], c: 'brown' },
+      { name: 'table', at: [0.02, -0.02], scale: 0.72 },
+      { name: 'teacup', at: [-0.22, 0.02], y: 0.56, scale: 0.50 },
+    ],
+    draw: sunWarm },
+
+  { t: 428.5, vo: 'कमेंट में ज़रूर बताना', set: LIVING, blur: 4,
+    cam: { spline: [[-2.2, 1.35, 3.8], [0, 1.5, 4.6], [2.4, 1.75, 5.2]], lookSpline: [[0, 1.05, -0.35], [0, 1.05, -0.35], [0, 1.05, -0.35]], fov: 40 },
+    actors: [
+      { id: 'grandpa', at: [-0.90, -0.48], face: 'laugh', pose: 'hold', hold: 'cup', yaw: 28, sit: 'side' },
+      { id: 'hero', at: [0.88, 0.14], face: 'happy', pose: 'cheer', yaw: -26 },
     ],
     props: [
       { name: 'chair', at: [-0.96, -0.60], c: 'brown' },

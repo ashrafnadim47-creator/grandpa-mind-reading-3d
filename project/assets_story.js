@@ -80,9 +80,10 @@ export const props = {
   },
 };
 
-// Warm volumetric sunbeams overlay (clean subtle golden shafts)
+// Warm volumetric sunbeams + drifting dust motes + subtle cinema vignette
 export const sunOverlay = (alpha = 0.18, col = '255,228,165') => (c, { t, W, H }) => {
   c.save();
+  // Subtle volumetric light shafts
   c.globalCompositeOperation = 'screen';
   const drift = Math.sin(t * 0.45) * 28;
   for (let i = 0; i < 2; i++) {
@@ -97,6 +98,23 @@ export const sunOverlay = (alpha = 0.18, col = '255,228,165') => (c, { t, W, H }
     c.lineTo(x0 + 575, H + 20); c.lineTo(x0 + 355, H + 20);
     c.closePath(); c.fill();
   }
+  // Floating ambient dust motes catching the sunlight
+  for (let m = 0; m < 18; m++) {
+    const mx = ((m * 173.3 + t * (10 + (m % 5) * 3)) % (W + 40)) - 20;
+    const my = ((m * 97.1 + Math.sin(t * 0.9 + m * 1.7) * 28 + t * (4 + (m % 3) * 2)) % H);
+    const r = 1.6 + (m % 3) * 1.1;
+    const ma = 0.22 + 0.26 * Math.abs(Math.sin(t * 1.3 + m * 2.1));
+    c.fillStyle = `rgba(${col},${ma.toFixed(3)})`;
+    c.beginPath(); c.arc(mx, my, r, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+  // Very subtle cinema edge vignette to pop characters forward
+  c.save();
+  const vg = c.createRadialGradient(W * 0.5, H * 0.48, W * 0.30, W * 0.5, H * 0.5, W * 0.72);
+  vg.addColorStop(0, 'rgba(14,8,30,0)');
+  vg.addColorStop(1, 'rgba(14,8,30,0.26)');
+  c.fillStyle = vg;
+  c.fillRect(0, 0, W, H);
   c.restore();
 };
 

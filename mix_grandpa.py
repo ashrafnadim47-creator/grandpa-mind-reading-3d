@@ -94,12 +94,18 @@ def main():
         ("heartbeat-2.ogg", 316.5, -14.0, 4.0),
         ("heartbeat-1.ogg", 321.7, -11.5, 2.8),
         ("boom-hit-medium.ogg", 344.2, -12.0, None),
-        # Act 7 (350 - 385s): grandpa secret envelope
+        # Act 7 (350 - 385s): grandpa secret envelope + Hindi handwritten note
         ("paper-2.ogg", 350.3, -12.0, None),
         ("paper-2.ogg", 356.2, -13.0, None),
-        # Act 8 (385 - 435s): bookend tea finale
+        ("gasp-1.ogg", 356.8, -19.0, None),
+        # Act 8 (385 - 435s): bookend tea finale (richer real foley, ZERO synth music!)
         ("bell-3.ogg", 385.4, -22.0, 2.5),
+        ("sip.ogg", 389.0, -17.0, 1.8),
+        ("paper-2.ogg", 392.4, -18.0, None),
+        ("clock_tick-3.ogg", 396.0, -21.0, 2.5),
+        ("laugh-man.ogg", 399.5, -20.0, 2.0),
         ("whoosh-medium-soft.ogg", 413.2, -16.0, None),
+        ("whoosh-medium-soft.ogg", 422.2, -17.0, None),
     ]
     print(f"Mixing {len(cues)} crisp real SFX cues...")
     for fn, ts, db, md in cues:

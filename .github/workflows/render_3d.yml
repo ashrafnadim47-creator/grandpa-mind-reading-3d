@@ -31,7 +31,7 @@ jobs:
 
       - name: Render shard ${{ matrix.shard }}
         run: |
-          TOTAL=80
+          TOTAL=89
           SHARDS=16
           S=$(( (${{ matrix.shard }} * TOTAL) / SHARDS ))
           E=$(( ((${{ matrix.shard }} + 1) * TOTAL) / SHARDS ))
