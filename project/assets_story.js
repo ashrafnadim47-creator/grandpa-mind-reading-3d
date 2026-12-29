@@ -108,11 +108,16 @@ export const sunOverlay = (alpha = 0.18, col = '255,228,165') => (c, { t, W, H }
     c.beginPath(); c.arc(mx, my, r, 0, Math.PI * 2); c.fill();
   }
   c.restore();
-  // Very subtle cinema edge vignette to pop characters forward
+  // Warm side window rim-light + very subtle cinema edge vignette
   c.save();
+  const rg = c.createLinearGradient(0, 0, W * 0.42, 0);
+  rg.addColorStop(0, `rgba(${col},${(alpha * 0.55).toFixed(3)})`);
+  rg.addColorStop(1, `rgba(${col},0)`);
+  c.fillStyle = rg;
+  c.fillRect(0, 0, W * 0.42, H);
   const vg = c.createRadialGradient(W * 0.5, H * 0.48, W * 0.30, W * 0.5, H * 0.5, W * 0.72);
   vg.addColorStop(0, 'rgba(14,8,30,0)');
-  vg.addColorStop(1, 'rgba(14,8,30,0.26)');
+  vg.addColorStop(1, 'rgba(14,8,30,0.28)');
   c.fillStyle = vg;
   c.fillRect(0, 0, W, H);
   c.restore();
