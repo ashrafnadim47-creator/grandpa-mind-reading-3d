@@ -36,26 +36,31 @@ export const props = {
     }
   },
   cards: (o, t) => {
+    // Ground shadow under fanned cards
+    oval(0, 12, 130, 20, 'rgba(30,10,50,0.22)', 'rgba(30,10,50,0)');
     for (let i = -1; i <= 1; i++) {
-      at(i * 68, -42 + Math.sin(t * 2 + i) * 3, i * 0.12, () => {
+      at(i * 68, -42 + Math.sin(t * 2 + i) * 1.5, i * 0.12, () => {
         box(-38, -56, 76, 108, 10, '#f8f4ec', '#d8d0c0');
         box(-28, -46, 56, 88, 6, i === 0 ? '#a82238' : '#26427a', '#182442');
       });
     }
   },
   silverpen: (o, t) => {
-    at(0, -30, -0.35 + Math.sin(t * 3) * 0.04, () => {
+    oval(0, 4, 118, 16, 'rgba(20,12,40,0.26)', 'rgba(20,12,40,0)');
+    at(0, -16, -0.06, () => {
       box(-110, -14, 220, 28, 12, '#dfe6f2', '#9ea9bd');
       poly([[105, -12], [148, 0], [105, 12]], '#cfd8e8', '#7d889c');
       oval(-20 + Math.sin(t * 5) * 40, -6, 16, 6, '#ffffff', '#dff5ff');
     });
   },
   envelope: (o, t) => {
+    oval(0, 62, 126, 20, 'rgba(25,12,40,0.24)', 'rgba(25,12,40,0)');
     box(-110, -70, 220, 140, 12, '#f5e6c8', '#d9c59e');
     poly([[-108, -68], [0, 8], [108, -68]], '#ebd5ac', '#ccb282');
     oval(0, 6, 20, 20, '#b52835', '#7c1620');
   },
   wristwatch: (o, t) => {
+    oval(0, 74, 140, 22, 'rgba(25,12,40,0.24)', 'rgba(25,12,40,0)');
     box(-150, -36, 300, 72, 16, '#4c3222', '#2d1c12');
     oval(0, 0, 86, 86, '#1f2336', '#101321');
     oval(0, 0, 70, 70, '#faf6ee', '#e3dbcc');
@@ -95,39 +100,90 @@ export const sunOverlay = (alpha = 0.18, col = '255,228,165') => (c, { t, W, H }
   c.restore();
 };
 
-// Subtle diegetic 0.15s micro-expression pulse ring (placed neatly beside face — NEVER on forehead!)
+// Subtle diegetic 0.15s micro-expression pulse ring (callout badge ALWAYS clear outside the face!)
 export const microRing = (cx = 0.5, cy = 0.42, label = '0.15 s') => (c, { u, W, H }) => {
   const k = Math.min(1, u / 0.45);
   c.save();
   c.translate(W * cx, H * cy);
   c.strokeStyle = '#ff6b6b';
-  c.lineWidth = 8;
+  c.lineWidth = 7;
   c.beginPath();
-  c.arc(0, 0, 148 + Math.sin(u * 14) * 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
+  c.arc(0, 0, 152 + Math.sin(u * 14) * 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
   c.stroke();
-  c.fillStyle = 'rgba(20,10,40,0.88)';
+  // Clean angled leader line pointing UP-RIGHT completely away from eyes/face
+  c.strokeStyle = '#ffe066'; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(118, -96); c.lineTo(215, -155); c.lineTo(255, -155); c.stroke();
+  c.fillStyle = '#ffe066';
+  c.beginPath(); c.arc(118, -96, 7, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(20,10,40,0.92)';
   c.strokeStyle = '#ffe066'; c.lineWidth = 4;
-  c.beginPath(); c.roundRect(175, -24, 152, 48, 12); c.fill(); c.stroke();
-  c.fillStyle = '#ffe066'; c.font = 'bold 26px sans-serif'; c.textAlign = 'center';
-  c.fillText(label, 251, 9);
+  c.beginPath(); c.roundRect(255, -184, 186, 58, 14); c.fill(); c.stroke();
+  c.fillStyle = '#ffe066'; c.font = 'bold 28px sans-serif'; c.textAlign = 'center';
+  c.fillText(label, 348, -146);
   c.restore();
 };
 
-// Subtle diegetic laptop info card (Paul Ekman real psychology!)
-export const ekmanCard = (c, { W, H, t }) => {
+// 3 distinct diegetic psychology research cards (Paul Ekman real science!)
+export const ekmanCard = (variant = 0) => (c, { W, H, t }) => {
   c.save();
-  const bx = W * 0.5, by = H * 0.38 + Math.sin(t * 2) * 5;
-  c.fillStyle = 'rgba(12, 22, 54, 0.90)';
-  c.strokeStyle = '#49cbe8'; c.lineWidth = 7;
-  c.beginPath(); c.roundRect(bx - 320, by - 140, 640, 280, 22); c.fill(); c.stroke();
-  c.fillStyle = '#49cbe8'; c.font = 'bold 34px sans-serif'; c.textAlign = 'center';
-  c.fillText('PAUL EKMAN RESEARCH', bx, by - 78);
-  c.fillStyle = '#ffffff'; c.font = '900 54px sans-serif';
-  c.fillText('40 – 200 ms', bx, by - 6);
-  c.fillStyle = '#ffe066'; c.font = 'bold 26px sans-serif';
-  c.fillText('MICRO-EXPRESSIONS  •  BASELINE SHIFT', bx, by + 56);
-  c.fillStyle = 'rgba(180,225,255,0.85)'; c.font = '22px sans-serif';
-  c.fillText('Real science: no single cue proves a lie', bx, by + 104);
+  const bx = W * 0.5, by = H * 0.39 + Math.sin(t * 2) * 4;
+  c.fillStyle = 'rgba(12, 22, 54, 0.92)';
+  c.strokeStyle = variant === 1 ? '#ffe066' : (variant === 2 ? '#ff8b6b' : '#49cbe8');
+  c.lineWidth = 7;
+  c.beginPath(); c.roundRect(bx - 350, by - 155, 700, 310, 24); c.fill(); c.stroke();
+  c.textAlign = 'center';
+  if (variant === 0) {
+    c.fillStyle = '#49cbe8'; c.font = 'bold 32px sans-serif';
+    c.fillText('PAUL EKMAN RESEARCH', bx, by - 92);
+    c.fillStyle = '#ffffff'; c.font = '900 56px sans-serif';
+    c.fillText('40 – 200 ms', bx, by - 22);
+    // Clean timing bar comparing normal blink vs micro-expression
+    c.fillStyle = 'rgba(255,255,255,0.16)';
+    c.beginPath(); c.roundRect(bx - 260, by + 16, 520, 28, 14); c.fill();
+    c.fillStyle = '#49cbe8';
+    c.beginPath(); c.roundRect(bx - 260, by + 16, 130 + Math.sin(t * 3) * 18, 28, 14); c.fill();
+    c.fillStyle = '#ffe066'; c.font = 'bold 24px sans-serif';
+    c.fillText('FASTER THAN A NORMAL BLINK (300 ms)', bx, by + 84);
+    c.fillStyle = 'rgba(180,225,255,0.85)'; c.font = '21px sans-serif';
+    c.fillText('Involuntary micro-expressions flash before control kicks in', bx, by + 122);
+  } else if (variant === 1) {
+    c.fillStyle = '#ffe066'; c.font = 'bold 32px sans-serif';
+    c.fillText('7 UNIVERSAL MICRO-EXPRESSIONS', bx, by - 94);
+    const tags = ['FEAR', 'ANGER', 'SADNESS', 'SURPRISE', 'JOY', 'DISGUST', 'CONTEMPT'];
+    tags.forEach((tg, idx) => {
+      const row = idx < 4 ? 0 : 1;
+      const col = row === 0 ? idx - 1.5 : idx - 5;
+      const tx = bx + col * 158;
+      const ty = by - 16 + row * 68;
+      c.fillStyle = idx === 0 ? 'rgba(255,107,107,0.35)' : 'rgba(255,255,255,0.12)';
+      c.strokeStyle = idx === 0 ? '#ff6b6b' : '#49cbe8'; c.lineWidth = 3;
+      c.beginPath(); c.roundRect(tx - 70, ty - 22, 140, 46, 12); c.fill(); c.stroke();
+      c.fillStyle = '#ffffff'; c.font = 'bold 21px sans-serif';
+      c.fillText(tg, tx, ty + 8);
+    });
+    c.fillStyle = 'rgba(220,235,255,0.85)'; c.font = '21px sans-serif';
+    c.fillText('Same facial muscles fire across every human culture', bx, by + 122);
+  } else {
+    c.fillStyle = '#ff8b6b'; c.font = 'bold 32px sans-serif';
+    c.fillText('THE SCIENTIFIC CATCH', bx, by - 94);
+    // Two side-by-side comparison boxes
+    c.fillStyle = 'rgba(73,203,232,0.14)'; c.strokeStyle = '#49cbe8'; c.lineWidth = 3;
+    c.beginPath(); c.roundRect(bx - 300, by - 56, 280, 140, 16); c.fill(); c.stroke();
+    c.fillStyle = '#49cbe8'; c.font = 'bold 24px sans-serif';
+    c.fillText('1. BASELINE', bx - 160, by - 12);
+    c.fillStyle = '#ffffff'; c.font = '21px sans-serif';
+    c.fillText('Calm voice', bx - 160, by + 26);
+    c.fillText('Normal posture', bx - 160, by + 56);
+    c.fillStyle = 'rgba(255,107,107,0.16)'; c.strokeStyle = '#ff6b6b'; c.lineWidth = 3;
+    c.beginPath(); c.roundRect(bx + 20, by - 56, 280, 140, 16); c.fill(); c.stroke();
+    c.fillStyle = '#ff6b6b'; c.font = 'bold 24px sans-serif';
+    c.fillText('2. SUDDEN SHIFT', bx + 160, by - 12);
+    c.fillStyle = '#ffffff'; c.font = '21px sans-serif';
+    c.fillText('Jaw / eye freeze', bx + 160, by + 26);
+    c.fillText('No single proof!', bx + 160, by + 56);
+    c.fillStyle = '#ffe066'; c.font = 'bold 22px sans-serif';
+    c.fillText('Real psychology: cues show STRESS, not guaranteed lies', bx, by + 124);
+  }
   c.restore();
 };
 
@@ -189,14 +245,31 @@ export const sets = {
     return { sky: false, floor: 'stone', props: [] };
   },
   trophyHall: (K, o, { THREE: T }) => {
-    const floorTex = new T.CanvasTexture(makeTileTex('#3c3554', '#2d2642'));
+    const floorTex = new T.CanvasTexture(makeTileTex('#635480', '#4d3f68'));
     floorTex.wrapS = floorTex.wrapT = T.RepeatWrapping; floorTex.repeat.set(3, 5);
     K.plane(10, 14, new T.MeshBasicMaterial({ map: floorTex }), 0, 0, -1, -Math.PI / 2);
-    K.plane(10, 3.6, new T.MeshBasicMaterial({ color: '#2b2042' }), 0, 1.8, -4.5);
-    K.plane(14, 3.6, new T.MeshBasicMaterial({ color: '#221836' }), -4.2, 1.8, 0, 0, Math.PI / 2);
-    K.plane(14, 3.6, new T.MeshBasicMaterial({ color: '#221836' }), 4.2, 1.8, 0, 0, -Math.PI / 2);
-    // Glowing overhead spotlight strip
-    K.box(2.2, 0.08, 0.5, new T.MeshBasicMaterial({ color: '#ffdf9a' }), 0, 3.25, -3.2);
+    // Rich indigo-slate back wall + wood wainscoting + gold trim
+    K.plane(10, 3.8, new T.MeshBasicMaterial({ color: '#453863' }), 0, 1.9, -4.5);
+    K.plane(10, 1.05, new T.MeshBasicMaterial({ color: '#5c3c28' }), 0, 0.52, -4.45);
+    K.box(10, 0.08, 0.08, new T.MeshBasicMaterial({ color: '#d4ab4e' }), 0, 1.06, -4.42);
+    // Side walls with wainscoting + framed school banners
+    K.plane(14, 3.8, new T.MeshBasicMaterial({ color: '#392e54' }), -4.2, 1.9, 0, 0, Math.PI / 2);
+    K.plane(14, 1.05, new T.MeshBasicMaterial({ color: '#4f3322' }), -4.16, 0.52, 0, 0, Math.PI / 2);
+    K.plane(14, 3.8, new T.MeshBasicMaterial({ color: '#392e54' }), 4.2, 1.9, 0, 0, -Math.PI / 2);
+    K.plane(14, 1.05, new T.MeshBasicMaterial({ color: '#4f3322' }), 4.16, 0.52, 0, 0, -Math.PI / 2);
+    // Ceiling plane + warm overhead light bar
+    K.plane(10, 14, new T.MeshBasicMaterial({ color: '#2b2242' }), 0, 3.75, -1, Math.PI / 2);
+    K.box(2.6, 0.12, 0.65, new T.MeshBasicMaterial({ color: '#ffe5a3' }), 0, 3.55, -2.8);
+    // Left & right warm wall plaques / school pennant banners + gold trim frames
+    for (const sx of [-2.4, 2.4]) {
+      K.box(1.15, 1.55, 0.08, new T.MeshBasicMaterial({ color: '#8f2536' }), sx, 2.05, -4.40);
+      K.box(1.26, 0.08, 0.10, new T.MeshBasicMaterial({ color: '#d9ab43' }), sx, 2.84, -4.38);
+      K.box(0.45, 0.45, 0.10, new T.MeshBasicMaterial({ color: '#f2c85b' }), sx, 2.15, -4.36);
+    }
+    // Tall moonlit glass window on left wall
+    K.box(0.08, 1.85, 2.2, new T.MeshBasicMaterial({ color: '#7098c9' }), -4.12, 2.05, -1.6);
+    // Raised wood pedestal under the cracked trophy cabinet
+    K.box(2.2, 0.24, 1.2, new T.MeshBasicMaterial({ color: '#6b442b' }), 0, 0.12, -2.6);
     return { sky: false, floor: 'stone', props: [] };
   },
 };

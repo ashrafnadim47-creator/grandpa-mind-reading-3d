@@ -77,7 +77,7 @@ export default [
     cam: { on: [0, 0.55, 0], h: 1.65, push: 0.12 },
     props: [
       { name: 'handBig', kind: 'open', at: [-0.15, 0.15], r: -0.1, c: 'burgundy', anim: 'float' },
-      { name: 'choco', at: [0.18, 0.35], y: 0.45, scale: 1.15, anim: 'pop', t0: 0.6 },
+      { name: 'choco', at: [0.06, 0.24], y: 0.42, scale: 1.05, anim: 'pop', t0: 0.6 },
     ], draw: sunWarm },
 
   { t: 40.8, vo: 'दस साल तक यह game ऐसे ही चलता रहा', set: LIVING,
@@ -89,15 +89,18 @@ export default [
     actors: [{ id: 'hero_12', at: [0.88, 0.14], face: 'curious', pose: 'think', yaw: -22 }],
     draw: sunWarm },
 
-  { t: 50.2, vo: 'पुरानी playing cards उल्टी रखकर', set: LIVING, blur: 14,
-    cam: { on: [0, 0.55, 0], h: 1.5, push: 0.16, yaw: 16, to: { yaw: -16 }, ease: 'io' },
-    props: [{ name: 'cards', at: [0, 0], y: 0.55, scale: 1.45 }], draw: sunWarm },
+  { t: 50.2, vo: 'पुरानी playing cards उल्टी रखकर', set: LIVING, blur: 10,
+    cam: { on: [0, 0.72, 0], h: 1.55, push: 0.16, yaw: 14, to: { yaw: -14 }, ease: 'io' },
+    props: [
+      { name: 'table', at: [0, 0.0], scale: 0.96 },
+      { name: 'cards', at: [0, 0.0], y: 0.72, scale: 1.15 },
+    ], draw: sunWarm },
 
   // ================= ACT 2: Bluff Cards & Mom's Tea Table (55.0 -> 116.0s) =================
   { t: 55.0, vo: 'एक second में बताना होता सच या bluff', set: LIVING,
     cam: { on: 'grandpa', size: 'medium', yaw: 26, to: { yaw: -22, h: 1.35 }, ease: 'io' },
     actors: [{ id: 'grandpa', at: [-0.90, -0.48], face: 'smirk', pose: 'show', yaw: 30, sit: 'side' }],
-    props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }, { name: 'cards', at: [-0.30, 0.05], y: 0.62, scale: 0.58 }],
+    props: [{ name: 'chair', at: [-0.96, -0.60], c: 'brown' }],
     draw: sunWarm },
 
   { t: 60.0, vo: 'आठवीं class तक habit बन चुका था', set: LIVING,
@@ -211,9 +214,12 @@ export default [
     actors: [{ id: 'alok', at: [0.55, -0.2], face: 'scared', pose: 'idle', yaw: -20 }],
     draw: sunDay },
 
-  { t: 157.0, vo: 'वहाँ कुछ छुपा है', set: CORRIDOR, blur: 10,
-    cam: { on: [0, 0.7, 0], h: 1.5, push: 0.16 },
-    props: [{ name: 'silverpen', at: [0, 0], y: 0.65, scale: 1.7, anim: 'float' }],
+  { t: 157.0, vo: 'वहाँ कुछ छुपा है', set: CORRIDOR, blur: 8,
+    cam: { on: [0, 0.78, 0], h: 1.6, push: 0.16, yaw: 10, to: { yaw: -10 }, ease: 'io' },
+    props: [
+      { name: 'desk', at: [0, 0.0], scale: 1.05 },
+      { name: 'silverpen', at: [0, 0.0], y: 0.66, scale: 1.45 },
+    ],
     draw: sunDay },
 
   // ================= ACT 4: Night Research — Real Psychology (162.0 -> 232.0s) =================
@@ -225,7 +231,7 @@ export default [
 
   { t: 167.5, vo: 'इन्हें micro-expressions कहा जाता है', set: BEDROOM, blur: 12,
     cam: { on: [0, 1.0, 0], h: 2.2, push: 0.10 },
-    draw: ekmanCard },
+    draw: ekmanCard(0) },
 
   { t: 173.0, vo: 'सिर्फ़ 1/25 से 1/5 second तक', set: BEDROOM, blur: 8,
     cam: { on: 'hero', size: 'close', yaw: 24, to: { yaw: -18, h: 0.88 }, ease: 'io' },
@@ -234,7 +240,7 @@ export default [
 
   { t: 178.4, vo: 'Paul Ekman की research ने दिखाया', set: BEDROOM, blur: 12,
     cam: { on: [0, 1.0, 0], h: 2.0, push: 0.12, yaw: 14, to: { yaw: -14 }, ease: 'io' },
-    draw: ekmanCard },
+    draw: ekmanCard(1) },
 
   { t: 184.0, vo: 'डर, गुस्सा और घबराहट एक जैसे दिखते हैं', set: BEDROOM,
     cam: { spline: [[2.4, 1.4, 3.5], [0, 1.5, 4.1], [-2.5, 1.35, 3.4]], lookSpline: [[0, 1.0, -0.3], [0, 1.0, -0.3], [0, 1.0, -0.3]], fov: 38 },
@@ -249,7 +255,7 @@ export default [
 
   { t: 194.8, vo: 'कोई भी एक sign झूठ prove नहीं करता', set: BEDROOM, blur: 12,
     cam: { on: [0, 1.0, 0], h: 2.1, push: 0.10 },
-    draw: ekmanCard },
+    draw: ekmanCard(2) },
 
   { t: 200.4, vo: 'असली skill normal baseline देखना है', set: LIVING, time: 'sunset', blur: 8,
     cam: { on: 'grandpa', size: 'medium', yaw: -24, to: { yaw: 20, h: 1.32 }, ease: 'io' },

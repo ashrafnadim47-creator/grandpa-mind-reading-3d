@@ -10,6 +10,7 @@ const LIVING = { name: 'room.living', time: 'sunset', curtain: 'orange' };
 const sunDay = sunOverlay(0.16, '255,248,215');
 const sunEve = sunOverlay(0.20, '255,195,130');
 const sunWarm = sunOverlay(0.22, '255,228,165');
+const sunMoon = sunOverlay(0.22, '175,215,255');
 
 export default [
   // ================= ACT 5: Behind Every Smile (232.0 -> 275.0s) =================
@@ -54,15 +55,15 @@ export default [
     actors: [{ id: 'hero', at: [0.2, 0.2], face: 'think', pose: 'cross', yaw: -14 }],
     draw: sunEve },
 
-  { t: 270.0, vo: 'फिर आया सबसे बड़ा test', set: TROPHY, blur: 6,
-    cam: { on: [0, 1.3, -1.5], h: 2.2, push: 0.16 },
-    props: [{ name: 'trophyCase', at: [0, -2.5], scale: 1.35 }],
-    sfx: ['glass-break'] },
+  { t: 270.0, vo: 'फिर आया सबसे बड़ा test', set: TROPHY, blur: 4,
+    cam: { on: [0, 1.15, -2.0], h: 2.35, push: 0.18 },
+    props: [{ name: 'trophyCase', at: [0, -2.5], y: 0.24, scale: 1.35 }],
+    sfx: ['glass-break'], draw: sunMoon },
 
   // ================= ACT 6: Trophy Cabinet & Principal's Office Climax (275.0 -> 350.0s) =================
   { t: 275.0, vo: 'trophy cabinet टूट गया, gold medal गायब', set: TROPHY,
-    cam: { spline: [[-2.4, 1.3, 3.2], [0, 1.6, 4.0], [2.4, 1.3, 3.2]], lookSpline: [[0, 1.1, -2.4], [0, 1.1, -2.4], [0, 1.1, -2.4]], fov: 40 },
-    props: [{ name: 'trophyCase', at: [0, -2.5], scale: 1.45 }] },
+    cam: { spline: [[-2.6, 1.35, 3.0], [0, 1.55, 3.8], [2.6, 1.35, 3.0]], lookSpline: [[0, 1.25, -2.5], [0, 1.25, -2.5], [0, 1.25, -2.5]], fov: 42 },
+    props: [{ name: 'trophyCase', at: [0, -2.5], y: 0.24, scale: 1.45 }], draw: sunMoon },
 
   { t: 280.5, vo: 'Principal ने तुम्हें और चार seniors को बुलाया', set: OFFICE,
     cam: { spline: [[-3.3, 1.65, 3.9], [0, 1.55, 4.6], [3.3, 1.6, 3.9]], lookSpline: [[0, 1.0, -0.5], [0, 1.0, -0.5], [0, 1.0, -0.5]], fov: 42 },
@@ -95,9 +96,12 @@ export default [
     actors: [{ id: 's3', at: [0.95, 0.3], face: 'calm', pose: 'cross', yaw: -14 }],
     draw: sunEve },
 
-  { t: 305.8, vo: 'चौथा बार-बार अपनी wrist watch देख रहा था', set: OFFICE, blur: 14,
-    cam: { on: [0, 0.6, 0], h: 1.65, push: 0.14 },
-    props: [{ name: 'wristwatch', at: [0, 0], y: 0.6, scale: 1.5 }],
+  { t: 305.8, vo: 'चौथा बार-बार अपनी wrist watch देख रहा था', set: OFFICE, blur: 8,
+    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.16, yaw: -10, to: { yaw: 10 }, ease: 'io' },
+    props: [
+      { name: 'desk', at: [0, 0.0], scale: 1.08 },
+      { name: 'wristwatch', at: [0, 0.0], y: 0.92, scale: 1.15 },
+    ],
     sfx: ['clock'], draw: sunEve },
 
   { t: 310.6, vo: 'तुम बस हर एक के normal baseline को notice करते रहे', set: OFFICE, blur: 8,
@@ -142,9 +146,12 @@ export default [
     draw: sunEve },
 
   // ================= ACT 7: Grandpa's Secret Envelope (350.0 -> 385.0s) =================
-  { t: 350.0, vo: 'Principal ने एक पुराना envelope तुम्हारी तरफ़ बढ़ाया', set: OFFICE, blur: 14,
-    cam: { on: [0, 0.6, 0], h: 1.65, push: 0.14, yaw: -12, to: { yaw: 12 }, ease: 'io' },
-    props: [{ name: 'envelope', at: [0, 0], y: 0.58, scale: 1.5, anim: 'float' }],
+  { t: 350.0, vo: 'Principal ने एक पुराना envelope तुम्हारी तरफ़ बढ़ाया', set: OFFICE, blur: 8,
+    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.16, yaw: -12, to: { yaw: 12 }, ease: 'io' },
+    props: [
+      { name: 'desk', at: [0, 0.0], scale: 1.08 },
+      { name: 'envelope', at: [0, 0.0], y: 0.88, scale: 1.15 },
+    ],
     draw: sunWarm },
 
   { t: 356.0, vo: 'उस पर दादाजी के हाथ की writing थी', set: OFFICE, blur: 8,
@@ -211,11 +218,16 @@ export default [
     ],
     draw: sunWarm },
 
-  { t: 422.0, vo: 'तुम सबसे पहले किस इंसान का सच जानना चाहते?', set: LIVING, blur: 10,
-    cam: { on: [0, 0.9, 0], h: 2.3, push: -0.18, yaw: 14, to: { yaw: -14 }, ease: 'io' },
+  { t: 422.0, vo: 'तुम सबसे पहले किस इंसान का सच जानना चाहते?', set: LIVING, blur: 2,
+    cam: { on: [0.0, 1.0, 0.0], h: 2.8, yaw: 34, pitch: 8, push: -0.22, to: { yaw: -22, h: 3.4 }, ease: 'io', fov: 42 },
+    actors: [
+      { id: 'grandpa', at: [-0.90, -0.48], face: 'smile', pose: 'hold', hold: 'cup', yaw: 24, sit: 'side' },
+      { id: 'hero', at: [0.88, 0.14], face: 'happy', pose: 'wave', yaw: -22 },
+    ],
     props: [
-      { name: 'table', at: [0.0, -0.05], scale: 0.85 },
-      { name: 'teacup', at: [0.0, 0.0], y: 0.62, scale: 0.9 },
+      { name: 'chair', at: [-0.96, -0.60], c: 'brown' },
+      { name: 'table', at: [0.02, -0.02], scale: 0.72 },
+      { name: 'teacup', at: [-0.22, 0.02], y: 0.56, scale: 0.50 },
     ],
     draw: sunWarm },
 ];
