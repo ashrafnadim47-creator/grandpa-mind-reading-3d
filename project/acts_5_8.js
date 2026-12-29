@@ -1,16 +1,16 @@
 // acts_5_8.js — Acts 5 to 8 (232.0s -> 435.069s)
-import { sunOverlay, microRing, pocketGlance, blushTint, gpWritingCard } from './assets_story.js';
+import { sunOverlay, microRing, pocketGlance, blushTint, gpWritingCard, macroImg } from './assets_story.js';
 
-const CLASSROOM = { name: 'room.classroom', board: 'FINAL  EXAM' };
-const STREET_EVE = { name: 'street', time: 'sunset' };
+const CLASSROOM = { name: 'room.classroom', wall: '#f4efe1', low: '#e4d8c0', board: 'FINAL  EXAM' };
+const STREET_EVE = { name: 'street', time: 'day' };
 const TROPHY = { name: 'trophyHall', time: 'night' };
-const OFFICE = { name: 'room.office', time: 'sunset', curtain: 'dark' };
-const LIVING = { name: 'room.living', time: 'sunset', curtain: 'orange' };
+const OFFICE = { name: 'room.office', time: 'day', wall: '#f5efe2', low: '#e3d8c2', curtain: 'teal' };
+const LIVING = { name: 'room.living', time: 'day', wall: '#f6f0e3', low: '#e6dcc8', curtain: 'yellow' };
 
-const sunDay = sunOverlay(0.16, '255,248,215');
-const sunEve = sunOverlay(0.20, '255,195,130');
-const sunWarm = sunOverlay(0.22, '255,228,165');
-const sunMoon = sunOverlay(0.22, '175,215,255');
+const sunDay = sunOverlay(0.22, '255,252,240');
+const sunEve = sunOverlay(0.24, '255,244,218');
+const sunWarm = sunOverlay(0.26, '255,246,220');
+const sunMoon = sunOverlay(0.24, '185,225,255');
 
 export default [
   // ================= ACT 5: Behind Every Smile (232.0 -> 275.0s) =================
@@ -96,13 +96,9 @@ export default [
     actors: [{ id: 's3', at: [0.95, 0.3], face: 'calm', pose: 'cross', yaw: -14 }],
     draw: sunEve },
 
-  { t: 305.8, vo: 'चौथा बार-बार अपनी wrist watch देख रहा था', set: OFFICE, blur: 8,
-    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.16, yaw: -10, to: { yaw: 10 }, ease: 'io' },
-    props: [
-      { name: 'desk', at: [0, 0.0], scale: 1.08 },
-      { name: 'wristwatch', at: [0, 0.0], y: 0.92, scale: 1.15 },
-    ],
-    sfx: ['clock'], draw: sunEve },
+  { t: 305.8, vo: 'चौथा बार-बार अपनी wrist watch देख रहा था', set: OFFICE,
+    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.08 },
+    sfx: ['clock'], draw: macroImg('watch', 1) },
 
   { t: 310.6, vo: 'तुम बस हर एक के normal baseline को notice करते रहे', set: OFFICE,
     cam: { spline: [[-2.8, 1.5, 4.2], [0, 1.45, 4.6], [2.8, 1.5, 4.2]], lookSpline: [[0, 1.0, -0.2], [0, 1.0, -0.2], [0, 1.0, -0.2]], fov: 42 },
@@ -152,13 +148,9 @@ export default [
     draw: blushTint },
 
   // ================= ACT 7: Grandpa's Secret Envelope (350.0 -> 385.0s) =================
-  { t: 350.0, vo: 'Principal ने एक पुराना envelope तुम्हारी तरफ़ बढ़ाया', set: OFFICE, blur: 8,
-    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.16, yaw: -12, to: { yaw: 12 }, ease: 'io' },
-    props: [
-      { name: 'desk', at: [0, 0.0], scale: 1.08 },
-      { name: 'envelope', at: [0, 0.0], y: 0.88, scale: 1.15 },
-    ],
-    draw: sunWarm },
+  { t: 350.0, vo: 'Principal ने एक पुराना envelope तुम्हारी तरफ़ बढ़ाया', set: OFFICE,
+    cam: { on: [0, 0.85, 0], h: 1.55, push: 0.08 },
+    draw: macroImg('envelope', 1) },
 
   { t: 356.0, vo: 'उस पर दादाजी के हाथ की writing थी', set: OFFICE, blur: 8,
     cam: { on: [-0.25, 0.9, 0.6], h: 1.5, yaw: 10, to: { yaw: -10 }, ease: 'io' },

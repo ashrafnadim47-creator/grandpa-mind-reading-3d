@@ -10,6 +10,7 @@ out_dir = sys.argv[3]
 os.makedirs(out_dir, exist_ok=True)
 
 with studio(proj) as g:
+    g.wait_for_timeout(1800)  # ensure /project/img/*.jpg macro inserts are 100% decoded before frame 0
     m = g.evaluate("meta()")
     fps = m["fps"]
     shots = m["shots"]

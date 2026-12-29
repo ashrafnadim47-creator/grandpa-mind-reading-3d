@@ -80,46 +80,65 @@ export const props = {
   },
 };
 
-// Warm volumetric sunbeams + drifting dust motes + subtle cinema vignette
-export const sunOverlay = (alpha = 0.18, col = '255,228,165') => (c, { t, W, H }) => {
+// Ultra-bright airy @toi-histoire sunlit daylight wash + drifting dust motes (NO heavy dark vignette!)
+export const sunOverlay = (alpha = 0.22, col = '255,250,235') => (c, { t, W, H }) => {
   c.save();
-  // Subtle volumetric light shafts
+  // Soft luminous daylight bloom flooding from window side
   c.globalCompositeOperation = 'screen';
-  const drift = Math.sin(t * 0.45) * 28;
+  const bloom = c.createRadialGradient(W * 0.22, H * 0.18, 40, W * 0.35, H * 0.32, W * 0.78);
+  bloom.addColorStop(0, `rgba(${col},${(alpha * 0.95).toFixed(3)})`);
+  bloom.addColorStop(0.55, `rgba(${col},${(alpha * 0.32).toFixed(3)})`);
+  bloom.addColorStop(1, `rgba(${col},0)`);
+  c.fillStyle = bloom;
+  c.fillRect(0, 0, W, H);
+  // Subtle crisp diagonal sunlit shafts
+  const drift = Math.sin(t * 0.45) * 24;
   for (let i = 0; i < 2; i++) {
-    const x0 = W * 0.24 + i * 320 + drift;
+    const x0 = W * 0.20 + i * 340 + drift;
     const g = c.createLinearGradient(x0, 0, x0 + 380, H);
     g.addColorStop(0, `rgba(${col},${alpha})`);
-    g.addColorStop(0.6, `rgba(${col},${alpha * 0.38})`);
+    g.addColorStop(0.65, `rgba(${col},${alpha * 0.34})`);
     g.addColorStop(1, `rgba(${col},0)`);
     c.fillStyle = g;
     c.beginPath();
-    c.moveTo(x0, -20); c.lineTo(x0 + 165, -20);
-    c.lineTo(x0 + 575, H + 20); c.lineTo(x0 + 355, H + 20);
+    c.moveTo(x0, -20); c.lineTo(x0 + 185, -20);
+    c.lineTo(x0 + 585, H + 20); c.lineTo(x0 + 345, H + 20);
     c.closePath(); c.fill();
   }
-  // Floating ambient dust motes catching the sunlight
+  // Floating luminous dust motes catching sunlight
   for (let m = 0; m < 18; m++) {
     const mx = ((m * 173.3 + t * (10 + (m % 5) * 3)) % (W + 40)) - 20;
     const my = ((m * 97.1 + Math.sin(t * 0.9 + m * 1.7) * 28 + t * (4 + (m % 3) * 2)) % H);
-    const r = 1.6 + (m % 3) * 1.1;
-    const ma = 0.22 + 0.26 * Math.abs(Math.sin(t * 1.3 + m * 2.1));
+    const r = 1.6 + (m % 3) * 1.0;
+    const ma = 0.24 + 0.28 * Math.abs(Math.sin(t * 1.3 + m * 2.1));
     c.fillStyle = `rgba(${col},${ma.toFixed(3)})`;
     c.beginPath(); c.arc(mx, my, r, 0, Math.PI * 2); c.fill();
   }
   c.restore();
-  // Warm side window rim-light + very subtle cinema edge vignette
+};
+
+// Preloaded @toi-histoire illustrated 16:9 macro inserts (cached in memory for fast frame renders)
+const _macroCache = {};
+export const preloadMacro = (name, url) => {
+  const im = new Image();
+  im.src = url;
+  _macroCache[name] = im;
+};
+preloadMacro('fists', '/project/img/macro_fists.jpg');
+preloadMacro('watch', '/project/img/macro_watch.jpg');
+preloadMacro('cards', '/project/img/macro_cards.jpg');
+preloadMacro('envelope', '/project/img/macro_envelope.jpg');
+
+export const macroImg = (name, zoomDir = 1) => (c, { u, W, H }) => {
+  const im = _macroCache[name];
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const k = Math.min(1, u / 3.8);
+  const z = zoomDir > 0 ? (1.0 + k * 0.08) : (1.08 - k * 0.08);
+  const sw = W * z, sh = H * z;
+  const dx = (W - sw) * 0.5 + (zoomDir > 0 ? -k * 12 : k * 12);
+  const dy = (H - sh) * 0.5;
   c.save();
-  const rg = c.createLinearGradient(0, 0, W * 0.42, 0);
-  rg.addColorStop(0, `rgba(${col},${(alpha * 0.55).toFixed(3)})`);
-  rg.addColorStop(1, `rgba(${col},0)`);
-  c.fillStyle = rg;
-  c.fillRect(0, 0, W * 0.42, H);
-  const vg = c.createRadialGradient(W * 0.5, H * 0.48, W * 0.30, W * 0.5, H * 0.5, W * 0.72);
-  vg.addColorStop(0, 'rgba(14,8,30,0)');
-  vg.addColorStop(1, 'rgba(14,8,30,0.28)');
-  c.fillStyle = vg;
-  c.fillRect(0, 0, W, H);
+  c.drawImage(im, dx, dy, sw, sh);
   c.restore();
 };
 

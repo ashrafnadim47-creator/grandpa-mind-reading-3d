@@ -1,10 +1,10 @@
 // acts_1_4.js — Acts 1 to 4 (0.0s -> 232.0s)
-import { sunOverlay, microRing, ekmanCard, slamLines } from './assets_story.js';
+import { sunOverlay, microRing, ekmanCard, slamLines, macroImg } from './assets_story.js';
 
-const LIVING = { name: 'room.living', time: 'sunset', curtain: 'orange' };
-const KITCHEN = { name: 'room.kitchen', time: 'day', curtain: 'teal' };
+const LIVING = { name: 'room.living', time: 'day', wall: '#f6f0e3', low: '#e6dcc8', curtain: 'yellow' };
+const KITCHEN = { name: 'room.kitchen', time: 'day', wall: '#f3f5f0', curtain: 'teal' };
 const CORRIDOR = { name: 'corridor', time: 'day' };
-const CLASSROOM = { name: 'room.classroom', board: 'MATH  •  TEST' };
+const CLASSROOM = { name: 'room.classroom', wall: '#f4efe1', low: '#e4d8c0', board: 'MATH  •  TEST' };
 const BEDROOM = { name: 'room.bedroom', time: 'night', curtain: 'navy' };
 
 const livingBase = (heroId = 'hero_5', heroPose = 'idle', heroFace = 'curious', gpFace = 'smile', gpPose = 'hold') => ({
@@ -20,9 +20,9 @@ const livingBase = (heroId = 'hero_5', heroPose = 'idle', heroFace = 'curious', 
   ],
 });
 
-const sunWarm = sunOverlay(0.20, '255,228,165');
-const sunDay = sunOverlay(0.16, '255,248,215');
-const sunNight = sunOverlay(0.12, '100,210,255');
+const sunWarm = sunOverlay(0.24, '255,248,224');
+const sunDay = sunOverlay(0.22, '255,252,240');
+const sunNight = sunOverlay(0.14, '135,220,255');
 
 export default [
   // ================= ACT 1: Age 5 Childhood Chocolate Game (0.0 -> 55.0s) =================
@@ -30,12 +30,9 @@ export default [
     cam: { spline: [[-3.1, 1.45, 3.6], [0.0, 1.55, 4.4], [2.9, 1.38, 3.4]], lookSpline: [[0.0, 0.95, -0.4], [0.0, 1.05, -0.4], [0.1, 1.0, -0.4]], fov: 38 },
     ...livingBase('hero_5', 'idle', 'curious', 'smile', 'hold'), draw: sunWarm },
 
-  { t: 3.5, vo: 'एक भी chocolate तब तक नहीं देते थे', set: LIVING, blur: [18, 12],
-    cam: { on: [0, 0.6, 0], h: 1.9, push: 0.12, yaw: 12 },
-    props: [
-      { name: 'handBig', kind: 'fist', at: [-0.38, 0.2], r: -0.24, c: 'burgundy', anim: 'float' },
-      { name: 'handBig', kind: 'fist', at: [0.38, 0.2], r: 0.24, c: 'burgundy', dir: -1, anim: 'float' },
-    ], draw: sunWarm },
+  { t: 3.5, vo: 'एक भी chocolate तब तक नहीं देते थे', set: LIVING,
+    cam: { on: [0, 0.6, 0], h: 1.9, push: 0.08 },
+    draw: macroImg('fists', 1) },
 
   { t: 7.2, vo: 'किस हाथ में छुपी है', set: LIVING, blur: [8, 2],
     cam: { on: 'grandpa', size: 'close', yaw: -24, pitch: -4, fov: 30, to: { yaw: 18, h: 0.92 }, ease: 'io' },
@@ -61,12 +58,9 @@ export default [
       { name: 'choco', at: [0.22, 0.02], y: 0.56, scale: 0.46 },
     ], draw: sunWarm },
 
-  { t: 19.0, vo: 'दोनों मुट्ठियाँ आगे करते', set: LIVING, blur: 14,
-    cam: { on: [0, 0.65, 0], h: 1.85, push: 0.14, yaw: -10 },
-    props: [
-      { name: 'handBig', kind: 'fist', at: [-0.36, 0.2], r: -0.2, c: 'burgundy' },
-      { name: 'handBig', kind: 'fist', at: [0.36, 0.2], r: 0.2, c: 'burgundy', dir: -1 },
-    ], sfx: ['clock'], draw: sunWarm },
+  { t: 19.0, vo: 'दोनों मुट्ठियाँ आगे करते', set: LIVING,
+    cam: { on: [0, 0.65, 0], h: 1.85, push: 0.08 },
+    sfx: ['clock'], draw: macroImg('fists', -1) },
 
   { t: 23.0, vo: 'मेरे हाथों को मत देखो, आँखों के कोनों को देखो', set: LIVING, blur: [10, 4],
     cam: { on: 'grandpa', size: 'ecu', yaw: 20, fov: 28, to: { yaw: -14, h: 0.50 }, ease: 'io' },
@@ -99,12 +93,9 @@ export default [
     actors: [{ id: 'hero_12', at: [0.88, 0.14], face: 'curious', pose: 'think', yaw: -22 }],
     draw: sunWarm },
 
-  { t: 50.2, vo: 'पुरानी playing cards उल्टी रखकर', set: LIVING, blur: 10,
-    cam: { on: [0, 0.72, 0], h: 1.55, push: 0.16, yaw: 14, to: { yaw: -14 }, ease: 'io' },
-    props: [
-      { name: 'table', at: [0, 0.0], scale: 0.96 },
-      { name: 'cards', at: [0, 0.0], y: 0.72, scale: 1.15 },
-    ], draw: sunWarm },
+  { t: 50.2, vo: 'पुरानी playing cards उल्टी रखकर', set: LIVING,
+    cam: { on: [0, 0.72, 0], h: 1.55, push: 0.08 },
+    draw: macroImg('cards', 1) },
 
   // ================= ACT 2: Bluff Cards & Mom's Tea Table (55.0 -> 116.0s) =================
   { t: 55.0, vo: 'एक second में बताना होता सच या bluff', set: LIVING,
